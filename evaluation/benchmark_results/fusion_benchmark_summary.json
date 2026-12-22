@@ -1,0 +1,210 @@
+{
+  "generated_at_utc": "2026-12-22T17:39:47Z",
+  "weights": {
+    "ai_weight": 0.8,
+    "rule_weight": 0.2
+  },
+  "total_windows": 247,
+  "methodology_note": "Deterministic policy replay over saved real inference windows from paired_25_v2_audited and diversity_50_audited. Dataset category names are not per-window ground truth; metrics measure policy behavior, discrepancy resolution, safety-event retention, and fail-safe coverage handling.",
+  "overall": {
+    "windows": 247,
+    "in_scope_person_windows": 172,
+    "incomplete_coverage_windows": 20,
+    "rules_only_strong_signal_flagged": 146,
+    "rules_only_strong_signal_pct": 59.11,
+    "rules_only_vote_concern": 147,
+    "rules_only_vote_concern_pct_of_all": 59.51,
+    "rules_only_vote_concern_pct_of_in_scope": 85.47,
+    "rule_vote_abstain": 75,
+    "ai_classification_counts": {
+      "safety_concern": 13,
+      "suspicious": 13,
+      "not_suspicious": 221
+    },
+    "legacy_50_50_counts": {
+      "safety_concern": 13,
+      "suspicious": 12,
+      "review_required": 128,
+      "uncertain": 72,
+      "not_suspicious": 22
+    },
+    "sentinel_80_20_counts": {
+      "safety_concern": 13,
+      "suspicious": 13,
+      "not_suspicious": 143,
+      "uncertain": 78
+    },
+    "review_required_legacy": 128,
+    "review_required_80_20": 0,
+    "discrepancy_reduction_pct": 100.0,
+    "safety_source_count": 13,
+    "safety_retained_80_20": 13,
+    "safety_retention_pct": 100.0,
+    "ai_suspicious_source_count": 13,
+    "suspicious_retained_legacy": 12,
+    "suspicious_retained_80_20": 13,
+    "suspicious_retention_pct_80_20": 100.0
+  },
+  "by_suite": {
+    "diversity_50": {
+      "windows": 222,
+      "in_scope_person_windows": 152,
+      "incomplete_coverage_windows": 20,
+      "rules_only_strong_signal_flagged": 129,
+      "rules_only_strong_signal_pct": 58.11,
+      "rules_only_vote_concern": 129,
+      "rules_only_vote_concern_pct_of_all": 58.11,
+      "rules_only_vote_concern_pct_of_in_scope": 84.87,
+      "rule_vote_abstain": 70,
+      "ai_classification_counts": {
+        "not_suspicious": 202,
+        "suspicious": 11,
+        "safety_concern": 9
+      },
+      "legacy_50_50_counts": {
+        "review_required": 115,
+        "suspicious": 10,
+        "uncertain": 68,
+        "not_suspicious": 20,
+        "safety_concern": 9
+      },
+      "sentinel_80_20_counts": {
+        "not_suspicious": 128,
+        "suspicious": 11,
+        "uncertain": 74,
+        "safety_concern": 9
+      },
+      "review_required_legacy": 115,
+      "review_required_80_20": 0,
+      "discrepancy_reduction_pct": 100.0,
+      "safety_source_count": 9,
+      "safety_retained_80_20": 9,
+      "safety_retention_pct": 100.0,
+      "ai_suspicious_source_count": 11,
+      "suspicious_retained_legacy": 10,
+      "suspicious_retained_80_20": 11,
+      "suspicious_retention_pct_80_20": 100.0
+    },
+    "paired_25": {
+      "windows": 25,
+      "in_scope_person_windows": 20,
+      "incomplete_coverage_windows": 0,
+      "rules_only_strong_signal_flagged": 17,
+      "rules_only_strong_signal_pct": 68.0,
+      "rules_only_vote_concern": 18,
+      "rules_only_vote_concern_pct_of_all": 72.0,
+      "rules_only_vote_concern_pct_of_in_scope": 90.0,
+      "rule_vote_abstain": 5,
+      "ai_classification_counts": {
+        "safety_concern": 4,
+        "suspicious": 2,
+        "not_suspicious": 19
+      },
+      "legacy_50_50_counts": {
+        "safety_concern": 4,
+        "suspicious": 2,
+        "review_required": 13,
+        "uncertain": 4,
+        "not_suspicious": 2
+      },
+      "sentinel_80_20_counts": {
+        "safety_concern": 4,
+        "suspicious": 2,
+        "not_suspicious": 15,
+        "uncertain": 4
+      },
+      "review_required_legacy": 13,
+      "review_required_80_20": 0,
+      "discrepancy_reduction_pct": 100.0,
+      "safety_source_count": 4,
+      "safety_retained_80_20": 4,
+      "safety_retention_pct": 100.0,
+      "ai_suspicious_source_count": 2,
+      "suspicious_retained_legacy": 2,
+      "suspicious_retained_80_20": 2,
+      "suspicious_retention_pct_80_20": 100.0
+    }
+  },
+  "normal_control_subset": {
+    "windows": 72,
+    "in_scope_person_windows": 56,
+    "incomplete_coverage_windows": 3,
+    "rules_only_strong_signal_flagged": 50,
+    "rules_only_strong_signal_pct": 69.44,
+    "rules_only_vote_concern": 51,
+    "rules_only_vote_concern_pct_of_all": 70.83,
+    "rules_only_vote_concern_pct_of_in_scope": 91.07,
+    "rule_vote_abstain": 16,
+    "ai_classification_counts": {
+      "not_suspicious": 72
+    },
+    "legacy_50_50_counts": {
+      "uncertain": 16,
+      "not_suspicious": 5,
+      "review_required": 51
+    },
+    "sentinel_80_20_counts": {
+      "uncertain": 17,
+      "not_suspicious": 55
+    },
+    "review_required_legacy": 51,
+    "review_required_80_20": 0,
+    "discrepancy_reduction_pct": 100.0,
+    "safety_source_count": 0,
+    "safety_retained_80_20": 0,
+    "safety_retention_pct": 100.0,
+    "ai_suspicious_source_count": 0,
+    "suspicious_retained_legacy": 0,
+    "suspicious_retained_80_20": 0,
+    "suspicious_retention_pct_80_20": 100.0
+  },
+  "disagreements": {
+    "rule_concern_vs_ai_benign_total": 127,
+    "resolved_to_not_suspicious_80_20": 121,
+    "held_uncertain_due_to_incomplete_coverage": 6,
+    "ai_suspicious_vs_rule_benign_total": 1,
+    "elevated_to_suspicious_80_20": 1
+  },
+  "risk_score_alignment_examples": [
+    {
+      "signal": "REPEATED_MOVEMENT",
+      "rules_only_score": 45,
+      "rules_only_tier": "MEDIUM",
+      "fused_when_ai_benign_score": 9,
+      "fused_when_ai_benign_tier": "NORMAL",
+      "suppressed": true
+    },
+    {
+      "signal": "SUDDEN_RUNNING",
+      "rules_only_score": 65,
+      "rules_only_tier": "MEDIUM",
+      "fused_when_ai_benign_score": 13,
+      "fused_when_ai_benign_tier": "NORMAL",
+      "suppressed": true
+    },
+    {
+      "signal": "SUSPICIOUS_LOITERING",
+      "rules_only_score": 75,
+      "rules_only_tier": "HIGH",
+      "fused_when_ai_benign_score": 15,
+      "fused_when_ai_benign_tier": "NORMAL",
+      "suppressed": true
+    },
+    {
+      "signal": "HIGH_CONFIDENCE_SUSPICIOUS",
+      "rules_only_score": 100,
+      "rules_only_tier": "CRITICAL",
+      "fused_when_ai_benign_score": 20,
+      "fused_when_ai_benign_tier": "NORMAL",
+      "suppressed": true
+    },
+    {
+      "signal": "POSSIBLE_FALL (safety)",
+      "rules_only_score": 50,
+      "rules_only_tier": "MEDIUM",
+      "fused_when_ai_benign_score": 50,
+      "fused_when_ai_benign_tier": "MEDIUM",
+      "suppressed": false
+    }
+  ]
+}

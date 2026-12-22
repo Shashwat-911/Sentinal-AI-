@@ -35,9 +35,9 @@
 
 | Day | Date | Status | Milestone | Key Files / Deliverables |
 | :--- | :--- | :---: | :--- | :--- |
-| **Day 1** | 21 Dec | Done | Baseline Audit & Sprint Scoping | Run test suite & CPU smoke check; lock backlog in `SPRINT_PLAN.md` |
-| **Day 2** | 22 Dec | Next | Quantitative Fusion Benchmark | `evaluation/benchmark_fusion.py` comparing Rules-only vs. 80/20 AI Fusion; CSV/JSON results + chart |
-| **Day 3** | 23 Dec | Planned | Instant External Alert Dispatch | `sentinel/notifier.py` (cooldown-guarded Webhook/Telegram/Discord alerts + snapshot + VLM summary) + mocked unit tests |
+| **Day 1** | 21 Dec | Done | Baseline Audit & Sprint Scoping | Run test suite & CPU smoke check; lock backlog in `SPRINT_PLAN.md` (`5323418`) |
+| **Day 2** | 22 Dec | Done | Quantitative Fusion Benchmark | `evaluation/benchmark_fusion.py` + `test_benchmark_fusion.py` + `evaluation/benchmark_results/` across 247 saved windows (62/62 tests pass) |
+| **Day 3** | 23 Dec | Next | Instant External Alert Dispatch | `sentinel/notifier.py` (cooldown-guarded Webhook/Telegram/Discord alerts + snapshot + VLM summary) + mocked unit tests |
 | **Day 4** | 24 Dec | Planned | FastAPI Backend Service | `api/server.py` exposing health, status, incidents, session reports, and video replay endpoints + API tests |
 | **Day 5** | 25 Dec | Planned | Lightweight Web Dashboard (MVP) | Web UI served by FastAPI showing annotated stream, active tracks, risk tier, and recent alerts |
 | **Day 6** | 26 Dec | Planned | Side-by-Side Comparison View | Split-screen Rules-only vs. SENTINEL AI (80/20 Fusion) demo view (`pixabay_argument_50312.mp4` + anomaly clip) |
