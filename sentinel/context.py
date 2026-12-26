@@ -325,26 +325,38 @@ class ContextEngine:
             if frame is not None:
                 import cv2
                 gray = cv2.resize(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY), (160, 120))
-                motion, view_change = frame_change(self.last_gray, gray)
-                if previous_motion is not None:
-                    motion = previous_motion
-                    view_change = False
-                if view_change:
-                    # Do not treat a camera cut/large illumination shift as a
-                    # person's action, or combine tracks from different views.
-                    latest = self.history[-1]
-                    self.history.clear()
-                    self.history.append(latest)
-                    self.frames.clear()
-                    self.scene_boundary = timestamp
-                    motion = 0.0
-                self.last_gray = gray
-                height, width = frame.shape[:2]
-                scale = min(1.0, 512 / max(width, height))
-                small = cv2.resize(frame, (max(1, round(width*scale)), max(1, round(height*scale))))
-                ok, encoded = cv2.imencode(".jpg", small, [cv2.IMWRITE_JPEG_QUALITY, 80])
-                if ok:
-                    self.frames.append((timestamp, f"E{timestamp:.3f}", base64.b64encode(encoded).decode(), motion))
+                black_fade = (
+                    self.last_gray is not None
+                    and float(self.last_gray.mean()) >= 20.0
+                    and float(gray.mean()) < 12.0
+                    and float(gray.std()) < 8.0
+                )
+                if black_fade and self.frames:
+                    # Preserve earlier scene evidence instead of letting a fade-to-black
+                    # ending frame reset history and hide the entire interval (Arson053).
+                    self.history.pop()
+                    motion, view_change = 0.0, False
+                else:
+                    motion, view_change = frame_change(self.last_gray, gray)
+                    if previous_motion is not None:
+                        motion = previous_motion
+                        view_change = False
+                    if view_change:
+                        # Do not treat a camera cut/large illumination shift as a
+                        # person's action, or combine tracks from different views.
+                        latest = self.history[-1]
+                        self.history.clear()
+                        self.history.append(latest)
+                        self.frames.clear()
+                        self.scene_boundary = timestamp
+                        motion = 0.0
+                    self.last_gray = gray
+                    height, width = frame.shape[:2]
+                    scale = min(1.0, 512 / max(width, height))
+                    small = cv2.resize(frame, (max(1, round(width*scale)), max(1, round(height*scale))))
+                    ok, encoded = cv2.imencode(".jpg", small, [cv2.IMWRITE_JPEG_QUALITY, 80])
+                    if ok:
+                        self.frames.append((timestamp, f"E{timestamp:.3f}", base64.b64encode(encoded).decode(), motion))
             while self.frames and timestamp - self.frames[0][0] > 30:
                 self.frames.popleft()
             while self.history and timestamp - self.history[0]["time"] > 30:

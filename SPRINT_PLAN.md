@@ -36,15 +36,17 @@
 | Day | Date | Status | Milestone | Key Files / Deliverables |
 | :--- | :--- | :---: | :--- | :--- |
 | **Day 1** | 21 Dec | Done | Baseline Audit & Sprint Scoping | Run test suite & CPU smoke check; lock backlog in `SPRINT_PLAN.md` (`5323418`) |
-| **Day 2** | 22 Dec | Done | Quantitative Fusion Benchmark | `evaluation/benchmark_fusion.py` + `test_benchmark_fusion.py` + `evaluation/benchmark_results/` across 247 saved windows (62/62 tests pass) |
-| **Day 3** | 23 Dec | Next | Instant External Alert Dispatch | `sentinel/notifier.py` (cooldown-guarded Webhook/Telegram/Discord alerts + snapshot + VLM summary) + mocked unit tests |
-| **Day 4** | 24 Dec | Planned | FastAPI Backend Service | `api/server.py` exposing health, status, incidents, session reports, and video replay endpoints + API tests |
-| **Day 5** | 25 Dec | Planned | Lightweight Web Dashboard (MVP) | Web UI served by FastAPI showing annotated stream, active tracks, risk tier, and recent alerts |
-| **Day 6** | 26 Dec | Planned | Side-by-Side Comparison View | Split-screen Rules-only vs. SENTINEL AI (80/20 Fusion) demo view (`pixabay_argument_50312.mp4` + anomaly clip) |
-| **Day 7** | 27 Dec | Planned | Sampler Fix & Resilience | Fix black-frame window coverage drop; add FPS/latency telemetry, RTSP reconnect backoff, and explicit Ollama-offline banner |
+| **Day 2** | 22 Dec | Done | Quantitative Fusion Benchmark | `evaluation/benchmark_fusion.py` + `test_benchmark_fusion.py` + `evaluation/benchmark_results/` across 247 saved windows (`459cbf0`) |
+| **Day 3** | 23 Dec | Done* | Instant External Alert Dispatch | `sentinel/notifier.py` + `test_notifier.py` (Webhook/Discord/Telegram, cooldown, retry backoff, safety override) (`7425c84`) |
+| **Day 4** | 24 Dec | Done* | FastAPI Backend Service | `api/server.py` + `test_api.py` (health/degraded Ollama, benchmark, incidents, snapshot guard, test alert) (`6cfc42f`) |
+| **Day 5** | 25 Dec | Done* | Lightweight Web Dashboard (MVP) | `web/index.html` served by FastAPI (KPI cards, chart, window explorer, incidents feed, degraded-mode banner) (`038ef7e`) |
+| **Day 6** | 26 Dec | Done | Side-by-Side Comparison & Fixes | Split-screen Rules vs 80/20 comparator in `web/index.html`, `Arson053` black-frame guard in `sentinel/context.py`, `sentinel/risk.py` comment fix, `requirements.txt` sync |
+| **Day 7** | 27 Dec | Next | Live Video Stream & RTSP Resilience | Add MJPEG replay endpoint / RTSP reconnect backoff + FPS/latency telemetry |
 | **Day 8** | 28 Dec | Planned | One-Command Setup & Docs | Update `requirements.txt`, add `.env.example`, `run_hackathon_demo.py` preflight checker, refresh `README.md` |
 | **Day 9** | 29 Dec | Planned | End-to-End QA, Demo & Pitch Deck | Full regression run; 3-clip manual QA (normal/bridge, fall/safety, burglary); record 90s demo; update pitch deck with benchmark charts |
 | **Day 10** | 30 Dec | Planned | Final Freeze & Submission | Final bug fixes, tag `v2.0-hackathon`, verify repo/demo links in incognito, publish Build-in-Public summary |
+
+> \* *Days 3–5 were backfilled and committed together with Day 6 on 26 Dec 2026 upon returning from travel.*
 
 ---
 

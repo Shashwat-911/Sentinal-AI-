@@ -42,7 +42,7 @@ def calculate_entity_risk(track, current_time=None, ai_context=None):
         elif "LOITERING" in threats:
             rule_score = max(rule_score, 50)   # Backward-compatible baseline
         elif "SUDDEN_RUNNING" in threats:
-            rule_score = max(rule_score, 65)   # HIGH
+            rule_score = max(rule_score, 65)   # MEDIUM (score 65 < 67 tier cutoff)
         elif "REPEATED_MOVEMENT" in threats:
             rule_score = max(rule_score, 45)   # MEDIUM
         elif "LONG_DWELL" in threats:

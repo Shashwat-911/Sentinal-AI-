@@ -140,9 +140,23 @@
 
     <div class="tabs">
       <button class="tab active" data-tab="overview" type="button">Overview &amp; Chart</button>
+      <button class="tab" data-tab="compare" type="button">Compare: Rules vs 80/20</button>
       <button class="tab" data-tab="explorer" type="button">Window Explorer</button>
       <button class="tab" data-tab="incidents" type="button">Incidents Feed</button>
     </div>
+
+    <section id="tab-compare" class="section">
+      <div class="card" style="margin-bottom:14px;">
+        <div class="toolbar" style="margin-bottom:0;">
+          <strong style="font-size:14px;">Preset Judge Clips:</strong>
+          <button class="preset" data-q="pixabay_argument_50312" type="button">Bridge Interaction (False Alarm)</button>
+          <button class="preset" data-q="RoadAccidents001_x264" type="button">Road Accident (Safety Kept)</button>
+          <button class="preset" data-q="Burglary005_x264" type="button">Burglary (Suspicious)</button>
+          <select id="compare-select" style="min-width:240px;"></select>
+        </div>
+      </div>
+      <div id="compare-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;"></div>
+    </section>
 
     <section id="tab-overview" class="section active">
       <div class="card chart-wrap">
@@ -289,10 +303,65 @@
       $(id).addEventListener("change", loadWindows);
     });
 
+    let allWindowsCache = [];
+
+    function renderComparison(row) {
+      if (!row) {
+        $("compare-grid").innerHTML = '<div class="card muted">Select a window to compare policies side by side.</div>';
+        return;
+      }
+      const ruleAlert = row.rule_vote === "1" ? "CONCERN (ALARM)" : (row.rule_vote === "0" ? "NORMAL" : "ABSTAIN");
+      const ruleCls = row.rule_vote === "1" ? "b-err" : (row.rule_vote === "0" ? "b-ok" : "b-muted");
+      const score = row.concern_vote_percent_80_20 === "" ? "N/A" : row.concern_vote_percent_80_20 + "%";
+      $("compare-grid").innerHTML = `
+        <div class="card" style="border-color:rgba(239,68,68,0.45);">
+          <div class="kpi-label">Left · Legacy Rules-Only + 50/50</div>
+          <h3 style="margin:6px 0 8px;">${row.window_id}</h3>
+          <div style="margin-bottom:8px;">Rule Telemetry Vote: <span class="badge ${ruleCls}">${ruleAlert}</span></div>
+          <div style="margin-bottom:8px;">Legacy 50/50 Verdict: ${badge(row.legacy_50_50)}</div>
+          <div class="muted">Observed Signals: ${row.observed_signals || "none"}</div>
+          <div class="muted" style="margin-top:4px;">File: ${row.file} (${row.start_s}–${row.end_s}s)</div>
+        </div>
+        <div class="card" style="border-color:rgba(20,184,166,0.55);">
+          <div class="kpi-label">Right · SENTINEL AI v2 (80% AI / 20% Rules)</div>
+          <h3 style="margin:6px 0 8px;">Fused Verdict: ${badge(row.sentinel_80_20)}</h3>
+          <div style="margin-bottom:8px;">Visual AI (Qwen3-VL): ${badge(row.ai_classification)}</div>
+          <div style="margin-bottom:8px;">Weighted Concern Score: <strong>${score}</strong></div>
+          <div class="muted">Coverage Guard: ${row.incomplete_coverage === "True" ? "Incomplete window (held uncertain)" : "Complete coverage"}</div>
+          <div class="muted" style="margin-top:4px;">Disagreement: ${row.disagreement_type}</div>
+        </div>`;
+    }
+
+    async function loadCompareOptions() {
+      const data = await (await fetch("/api/benchmark/windows?limit=300")).json();
+      allWindowsCache = data.windows || [];
+      $("compare-select").innerHTML = allWindowsCache.map((r, i) =>
+        `<option value="${i}">${r.window_id} (${r.legacy_50_50} → ${r.sentinel_80_20})</option>`
+      ).join("");
+      const defIdx = allWindowsCache.findIndex((r) => r.window_id.includes("pixabay_argument_50312"));
+      const idx = defIdx >= 0 ? defIdx : 0;
+      $("compare-select").value = String(idx);
+      renderComparison(allWindowsCache[idx]);
+    }
+
+    $("compare-select").addEventListener("change", (e) => {
+      renderComparison(allWindowsCache[Number(e.target.value)]);
+    });
+    document.querySelectorAll(".preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = allWindowsCache.findIndex((r) => r.window_id.includes(btn.dataset.q) || r.file.includes(btn.dataset.q));
+        if (idx >= 0) {
+          $("compare-select").value = String(idx);
+          renderComparison(allWindowsCache[idx]);
+        }
+      });
+    });
+
     loadHealth();
     loadBenchmark();
     loadWindows();
     loadIncidents();
+    loadCompareOptions();
   </script>
 </body>
 </html>

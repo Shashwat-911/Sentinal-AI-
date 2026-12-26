@@ -63,6 +63,23 @@ class ContextTests(unittest.TestCase):
         finally:
             engine.close()
 
+    def test_black_ending_frame_preserves_prior_footage(self):
+        import numpy as np
+        engine = ContextEngine(lambda packet: reply())
+        settings = dict(enabled=True, scene='Unknown', recording_start='', expected='Unknown')
+        try:
+            for t in range(4):
+                frame = np.full((40, 40, 3), 140, dtype=np.uint8)
+                engine.observe(0, 'vid', t, {}, 140, settings, frame=frame)
+            black = np.zeros((40, 40, 3), dtype=np.uint8)
+            engine.observe(0, 'vid', 4, {}, 0, settings, frame=black, force=True)
+            result = engine.results.get(timeout=3)
+            self.assertIsNone(result['packet']['scene_boundary_seconds'])
+            self.assertTrue(any(e['time'] == 0 for e in result['packet']['evidence']))
+            self.assertTrue(all(f['video_seconds'] < 4 for f in result['packet']['visual_frames']))
+        finally:
+            engine.close()
+
     def test_camera_translation_preserves_shared_scene_features(self):
         import cv2
         import numpy as np
