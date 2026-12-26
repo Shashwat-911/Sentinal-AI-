@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SENTINEL AI v2.0 — Surveillance Intelligence Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #111a2e;
+      --panel-alt: #17233b;
+      --border: #263554;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --teal: #14b8a6;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 24px;
+      background: rgba(11, 18, 32, 0.94); border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 12px var(--teal); }
+    .brand h1 { font-size: 16px; margin: 0; letter-spacing: 0.5px; }
+    .brand span { font-size: 12px; color: var(--muted); }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill {
+      font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--panel); color: var(--muted);
+    }
+    .pill.ok { border-color: rgba(34, 197, 94, 0.4); color: #86efac; background: rgba(34, 197, 94, 0.12); }
+    .pill.warn { border-color: rgba(245, 158, 11, 0.45); color: #fde68a; background: rgba(245, 158, 11, 0.12); }
+    .pill.err { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; background: rgba(239, 68, 68, 0.12); }
+    button {
+      cursor: pointer; border: 1px solid var(--teal); background: rgba(20, 184, 166, 0.15);
+      color: #5eead4; font-weight: 600; font-size: 12px; padding: 6px 12px; border-radius: 8px;
+    }
+    button:hover { background: rgba(20, 184, 166, 0.28); }
+    main { max-width: 1240px; margin: 0 auto; padding: 20px 24px 48px; }
+    .banner {
+      display: none; margin-bottom: 16px; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.1);
+      color: #fde68a; font-size: 13px;
+    }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
+    .kpi-val { font-size: 26px; font-weight: 700; margin: 4px 0 2px; color: var(--text); }
+    .kpi-sub { font-size: 12px; color: var(--teal); }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab {
+      border: 1px solid var(--border); background: var(--panel); color: var(--muted);
+      padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    }
+    .tab.active { border-color: var(--teal); background: rgba(20, 184, 166, 0.16); color: #5eead4; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .chart-wrap { text-align: center; }
+    .chart-wrap img { max-width: 100%; border-radius: 10px; border: 1px solid var(--border); }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    input[type="text"], select {
+      background: var(--panel-alt); border: 1px solid var(--border); color: var(--text);
+      padding: 7px 10px; border-radius: 8px; font-size: 13px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; background: var(--panel-alt); position: sticky; top: 0; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .b-ok { background: rgba(34, 197, 94, 0.15); color: #86efac; }
+    .b-warn { background: rgba(245, 158, 11, 0.18); color: #fde68a; }
+    .b-err { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .b-muted { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; }
+    .inc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+    .inc-card img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 8px; background: #0f172a; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .table-scroll { max-height: 460px; overflow: auto; border: 1px solid var(--border); border-radius: 10px; }
+    #toast { font-size: 12px; color: var(--blue); margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="dot"></div>
+      <div>
+        <h1>SENTINEL AI v2.0</h1>
+        <span>Privacy-First Multimodal CCTV Intelligence · 80% AI / 20% Rules Fusion</span>
+      </div>
+    </div>
+    <div class="pills">
+      <span id="p-det" class="pill">YOLOv9s: ...</span>
+      <span id="p-pose" class="pill">YOLOv8-Pose: ...</span>
+      <span id="p-ollama" class="pill">Ollama: ...</span>
+      <span id="p-notify" class="pill">Alerts: ...</span>
+      <button id="btn-test-alert" type="button">Test Alert Dispatch</button>
+      <span id="toast"></span>
+    </div>
+  </header>
+
+  <main>
+    <div id="degraded-banner" class="banner"></div>
+
+    <div class="kpis">
+      <div class="card">
+        <div class="kpi-label">Saved Windows Benchmarked</div>
+        <div id="k-total" class="kpi-val">—</div>
+        <div class="kpi-sub">diversity_50 + paired_25</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Unresolved Discrepancies</div>
+        <div id="k-disc" class="kpi-val">—</div>
+        <div class="kpi-sub">Legacy 50/50 → SENTINEL 80/20</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Benign Subset Cleared</div>
+        <div id="k-benign" class="kpi-val">—</div>
+        <div class="kpi-sub">Normal + Pixabay controls</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Safety Concern Retention</div>
+        <div id="k-safety" class="kpi-val">—</div>
+        <div class="kpi-sub">POSSIBLE_FALL never suppressed</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="overview" type="button">Overview &amp; Chart</button>
+      <button class="tab" data-tab="explorer" type="button">Window Explorer</button>
+      <button class="tab" data-tab="incidents" type="button">Incidents Feed</button>
+    </div>
+
+    <section id="tab-overview" class="section active">
+      <div class="card chart-wrap">
+        <h3 style="margin-top:0;text-align:left;font-size:15px;">Quantitative Policy Comparison (Rules-Only vs Legacy 50/50 vs SENTINEL 80/20)</h3>
+        <img src="/api/benchmark/chart" alt="SENTINEL AI Fusion Benchmark Chart" />
+        <p class="muted" style="text-align:left;margin-bottom:0;" id="method-note"></p>
+      </div>
+    </section>
+
+    <section id="tab-explorer" class="section">
+      <div class="card">
+        <div class="toolbar">
+          <input id="search-q" type="text" placeholder="Search clip name (e.g. pixabay, Arson)..." />
+          <select id="suite-filter">
+            <option value="">All Suites</option>
+            <option value="paired_25">paired_25</option>
+            <option value="diversity_50">diversity_50</option>
+          </select>
+          <label style="font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;">
+            <input id="disagree-only" type="checkbox" /> Disagreements only
+          </label>
+          <span id="win-count" class="muted"></span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Suite</th><th>Window</th><th>Rules Vote</th><th>AI Verdict</th>
+                <th>Legacy 50/50</th><th>SENTINEL 80/20</th><th>Coverage</th>
+              </tr>
+            </thead>
+            <tbody id="win-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-incidents" class="section">
+      <div class="card">
+        <div class="toolbar">
+          <h3 style="margin:0;font-size:15px;">Persisted Incident Reports</h3>
+          <span id="inc-count" class="muted"></span>
+        </div>
+        <div id="inc-grid" class="inc-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    function badge(cls) {
+      if (cls === "not_suspicious") return `<span class="badge b-ok">${cls}</span>`;
+      if (cls === "review_required" || cls === "uncertain") return `<span class="badge b-warn">${cls}</span>`;
+      if (cls === "suspicious" || cls === "safety_concern") return `<span class="badge b-err">${cls}</span>`;
+      return `<span class="badge b-muted">${cls || "—"}</span>`;
+    }
+
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".section").forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+        $("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    async function loadHealth() {
+      const h = await (await fetch("/api/health")).json();
+      const setPill = (el, txt, ok, warn = false) => {
+        el.textContent = txt;
+        el.className = "pill " + (ok ? "ok" : (warn ? "warn" : "err"));
+      };
+      setPill($("p-det"), `YOLOv9s: ${h.models["yolov9s.pt"] ? "READY" : "MISSING"}`, h.models["yolov9s.pt"]);
+      setPill($("p-pose"), `YOLOv8-Pose: ${h.models["yolov8n-pose.pt"] ? "READY" : "MISSING"}`, h.models["yolov8n-pose.pt"]);
+      const online = h.ollama.status === "online";
+      setPill($("p-ollama"), `Ollama: ${online ? "ONLINE" : "DEGRADED"}`, online, !online);
+      setPill($("p-notify"), `Alerts: ${h.notifier_channels.length ? h.notifier_channels.join(",") : "UNCONFIGURED"}`, h.notifier_channels.length > 0, h.notifier_channels.length === 0);
+      const banner = $("degraded-banner");
+      if (!online) {
+        banner.style.display = "block";
+        banner.textContent = "Degraded mode: Local Ollama (qwen3-vl:4b-instruct) is currently offline. Live visual reasoning will fall back to edge rules-only telemetry until Ollama starts on 127.0.0.1:11434.";
+      } else {
+        banner.style.display = "none";
+      }
+    }
+
+    async function loadBenchmark() {
+      const b = await (await fetch("/api/benchmark")).json();
+      const o = b.overall, n = b.normal_control_subset;
+      $("k-total").textContent = b.total_windows;
+      $("k-disc").textContent = `${o.review_required_legacy} → ${o.review_required_80_20}`;
+      $("k-benign").textContent = `${(n.sentinel_80_20_counts || {}).not_suspicious || 0} / ${n.windows}`;
+      $("k-safety").textContent = `${o.safety_retained_80_20} / ${o.safety_source_count} (${o.safety_retention_pct}%)`;
+      $("method-note").textContent = b.methodology_note;
+    }
+
+    async function loadWindows() {
+      const params = new URLSearchParams({ limit: "250" });
+      if ($("suite-filter").value) params.set("suite", $("suite-filter").value);
+      if ($("disagree-only").checked) params.set("disagreement_only", "true");
+      if ($("search-q").value.trim()) params.set("q", $("search-q").value.trim());
+      const data = await (await fetch("/api/benchmark/windows?" + params)).json();
+      $("win-count").textContent = `Showing ${data.returned} of ${data.total} windows`;
+      $("win-body").innerHTML = data.windows.map((r) => `
+        <tr>
+          <td>${r.suite}</td>
+          <td title="${r.file}">${r.window_id}</td>
+          <td>${r.rule_vote === "" ? "abstain" : r.rule_vote}</td>
+          <td>${badge(r.ai_classification)}</td>
+          <td>${badge(r.legacy_50_50)}</td>
+          <td>${badge(r.sentinel_80_20)}</td>
+          <td>${r.incomplete_coverage === "True" ? '<span class="badge b-warn">incomplete</span>' : '<span class="badge b-ok">ok</span>'}</td>
+        </tr>`).join("");
+    }
+
+    async function loadIncidents() {
+      const data = await (await fetch("/api/incidents?limit=24")).json();
+      $("inc-count").textContent = `${data.total} saved report(s)`;
+      if (!data.incidents.length) {
+        $("inc-grid").innerHTML = '<p class="muted">No persisted incident JSON reports found in incidents/reports/.</p>';
+        return;
+      }
+      $("inc-grid").innerHTML = data.incidents.map((i) => `
+        <div class="card inc-card">
+          ${i.snapshot_url ? `<img src="${i.snapshot_url}" alt="${i.category}" loading="lazy" />` : ""}
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong style="font-size:13px;">${i.category}</strong>
+            <span class="badge ${i.severity === "CRITICAL" || i.severity === "HIGH" ? "b-err" : "b-warn"}">${i.severity}</span>
+          </div>
+          <div class="muted" style="margin:4px 0;">PERSON #${i.track_id} · ${i.date} ${i.time}</div>
+          <div style="font-size:12px;">${i.summary || ""}</div>
+        </div>`).join("");
+    }
+
+    $("btn-test-alert").addEventListener("click", async () => {
+      const res = await fetch("/api/alerts/test", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({}) });
+      const data = await res.json();
+      $("toast").textContent = `Alert status: ${data.status}${data.reason ? " (" + data.reason + ")" : ""}`;
+    });
+
+    ["search-q", "suite-filter", "disagree-only"].forEach((id) => {
+      $(id).addEventListener("input", loadWindows);
+      $(id).addEventListener("change", loadWindows);
+    });
+
+    loadHealth();
+    loadBenchmark();
+    loadWindows();
+    loadIncidents();
+  </script>
+</body>
+</html>
